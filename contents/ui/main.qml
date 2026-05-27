@@ -32,8 +32,8 @@ PlasmoidItem {
         lastError: root.lastError
 
         onRefreshRequested: root.refreshDevices()
-        onLaunchRequested: function(serial, mode) {
-            root.launchDevice(serial, mode);
+        onLaunchRequested: function(serial, displayId, mode) {
+            root.launchDevice(serial, displayId, mode);
         }
     }
 
@@ -85,8 +85,12 @@ PlasmoidItem {
         root.runCommand(root.shellQuote(root.helperPath) + " list", "list");
     }
 
-    function launchDevice(serial, mode) {
+    function launchDevice(serial, displayId, mode) {
         var command = root.shellQuote(root.helperPath) + " launch " + root.shellQuote(serial);
+
+        if (displayId && String(displayId).length > 0) {
+            command += " --display-id " + root.shellQuote(displayId);
+        }
 
         if (mode === "fullscreen") {
             command += " --fullscreen";
@@ -122,6 +126,8 @@ PlasmoidItem {
 
         if (payload.tools && !payload.tools.scrcpy) {
             root.message = i18n("scrcpy was not found in PATH");
+        } else if (payload.displayCount && payload.physicalDeviceCount && payload.displayCount !== payload.physicalDeviceCount) {
+            root.message = i18n("%1 screens on %2 devices", payload.displayCount, payload.physicalDeviceCount);
         } else {
             root.message = devicesModel.count === 1 ? i18n("1 device") : i18n("%1 devices", devicesModel.count);
         }

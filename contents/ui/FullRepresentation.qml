@@ -15,7 +15,7 @@ PlasmaExtras.Representation {
     property string lastError: ""
 
     signal refreshRequested()
-    signal launchRequested(string serial, string mode)
+    signal launchRequested(string serial, string displayId, string mode)
 
     collapseMarginsHint: true
     implicitWidth: Kirigami.Units.gridUnit * 24
@@ -80,19 +80,21 @@ PlasmaExtras.Representation {
                         id: delegate
 
                         required property string serial
+                        required property string displayId
                         required property string label
                         required property string subtitle
                         required property string state
+                        required property bool hasMultipleDisplays
 
                         width: ListView.view.width
                         enabled: state === "device"
-                        onClicked: root.launchRequested(serial, "default")
+                        onClicked: root.launchRequested(serial, displayId, "default")
 
                         contentItem: RowLayout {
                             spacing: Kirigami.Units.smallSpacing
 
                             Kirigami.Icon {
-                                source: "phone"
+                                source: delegate.hasMultipleDisplays ? "video-display" : "phone"
                                 Layout.preferredWidth: Kirigami.Units.iconSizes.medium
                                 Layout.preferredHeight: Kirigami.Units.iconSizes.medium
                                 opacity: delegate.enabled ? 1 : 0.55
@@ -122,7 +124,7 @@ PlasmaExtras.Representation {
                                 icon.name: "media-playback-start"
                                 enabled: delegate.enabled
                                 display: QQC2.AbstractButton.IconOnly
-                                onClicked: root.launchRequested(delegate.serial, "default")
+                                onClicked: root.launchRequested(delegate.serial, delegate.displayId, "default")
 
                                 QQC2.ToolTip.text: i18n("Start scrcpy")
                                 QQC2.ToolTip.visible: hovered
@@ -132,7 +134,7 @@ PlasmaExtras.Representation {
                                 icon.name: "view-fullscreen"
                                 enabled: delegate.enabled
                                 display: QQC2.AbstractButton.IconOnly
-                                onClicked: root.launchRequested(delegate.serial, "fullscreen")
+                                onClicked: root.launchRequested(delegate.serial, delegate.displayId, "fullscreen")
 
                                 QQC2.ToolTip.text: i18n("Start fullscreen")
                                 QQC2.ToolTip.visible: hovered
@@ -142,7 +144,7 @@ PlasmaExtras.Representation {
                                 icon.name: "display-brightness-low"
                                 enabled: delegate.enabled
                                 display: QQC2.AbstractButton.IconOnly
-                                onClicked: root.launchRequested(delegate.serial, "screen-off")
+                                onClicked: root.launchRequested(delegate.serial, delegate.displayId, "screen-off")
 
                                 QQC2.ToolTip.text: i18n("Start and turn device screen off")
                                 QQC2.ToolTip.visible: hovered

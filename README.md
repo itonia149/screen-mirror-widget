@@ -6,13 +6,14 @@ devices.
 
 It reads `adb devices -l`, shows each available device by model name, and starts
 `scrcpy` with the correct device serial when you choose one from the widget
-popup.
+popup. Devices with multiple Android displays are shown once per display.
 
 ## Features
 
 - Plasma panel or system tray style widget
 - Automatic refresh of connected ADB devices
 - Device list labeled by Android model name
+- Multi-display device entries with the target Android display ID
 - One-click `scrcpy` launch per device
 - Optional fullscreen launch
 - Optional launch with the Android device screen turned off
@@ -51,6 +52,12 @@ The normal launch command is equivalent to:
 
 ```bash
 scrcpy -s DEVICE_SERIAL
+```
+
+For multi-display devices, the widget launches the selected display with:
+
+```bash
+scrcpy -s DEVICE_SERIAL --display-id DISPLAY_ID
 ```
 
 For wireless ADB devices, the serial usually looks like `192.0.2.10:5555`. For
